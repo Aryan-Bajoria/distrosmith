@@ -1,0 +1,341 @@
+{
+ "pal-tide": {
+  "x": 264,
+  "y": 378.90625,
+  "w": 173.78125,
+  "h": 65.75,
+  "tag": "LABEL"
+ },
+ "pal-catp": {
+  "x": 445.78125,
+  "y": 452.65625,
+  "w": 173.78125,
+  "h": 65.75,
+  "tag": "LABEL"
+ },
+ "pal-gruv": {
+  "x": 627.5625,
+  "y": 452.65625,
+  "w": 173.78125,
+  "h": 65.75,
+  "tag": "LABEL"
+ },
+ "pal-rosé": {
+  "x": 627.5625,
+  "y": 526.40625,
+  "w": 173.78125,
+  "h": 65.75,
+  "tag": "LABEL"
+ },
+ "pal-drac": {
+  "x": 445.78125,
+  "y": 600.15625,
+  "w": 173.78125,
+  "h": 65.75,
+  "tag": "LABEL"
+ },
+ "monitor": {
+  "x": 846.359375,
+  "y": 118.828125,
+  "w": 573.625,
+  "h": 358.515625
+ },
+ "find": {
+  "x": 885.46875,
+  "y": 10.3125,
+  "w": 193.09375,
+  "h": 36
+ },
+ "build": {
+  "x": 1354.25,
+  "y": 10.3125,
+  "w": 69.734375,
+  "h": 36
+ },
+ "find-dialog": {
+  "x": 400,
+  "y": 32,
+  "w": 640,
+  "h": 318.453125
+ },
+ "build-go": {
+  "x": 264,
+  "y": 386.046875,
+  "w": 128.203125,
+  "h": 36
+ },
+ "stages": [
+  {
+   "x": 855.984375,
+   "y": 178.03125,
+   "w": 560,
+   "h": 37.296875,
+   "text": "Fetching the Arch Linux base",
+   "tag": "DETAILS"
+  },
+  {
+   "x": 845.984375,
+   "y": 178.03125,
+   "w": 580,
+   "h": 37.296875,
+   "text": "Fetching the Arch Linux base",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 185.03125,
+   "w": 460.1875,
+   "h": 23.1875,
+   "text": "Fetching the Arch Linux base",
+   "tag": "SPAN"
+  },
+  {
+   "x": 845.984375,
+   "y": 219.328125,
+   "w": 580,
+   "h": 37.296875,
+   "text": "Setting up software sources",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 226.328125,
+   "w": 460.1875,
+   "h": 23.1875,
+   "text": "Setting up software sources",
+   "tag": "SPAN"
+  },
+  {
+   "x": 855.984375,
+   "y": 260.625,
+   "w": 560,
+   "h": 37.296875,
+   "text": "Installing the kernel and base system",
+   "tag": "DETAILS"
+  },
+  {
+   "x": 845.984375,
+   "y": 260.625,
+   "w": 580,
+   "h": 37.296875,
+   "text": "Installing the kernel and base system",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 267.625,
+   "w": 460.1875,
+   "h": 23.1875,
+   "text": "Installing the kernel and base system",
+   "tag": "SPAN"
+  },
+  {
+   "x": 855.984375,
+   "y": 301.921875,
+   "w": 560,
+   "h": 37.296875,
+   "text": "Installing Hyprland",
+   "tag": "DETAILS"
+  },
+  {
+   "x": 845.984375,
+   "y": 301.921875,
+   "w": 580,
+   "h": 37.296875,
+   "text": "Installing Hyprland",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 308.921875,
+   "w": 460.1875,
+   "h": 23.1875,
+   "text": "Installing Hyprland",
+   "tag": "SPAN"
+  },
+  {
+   "x": 855.984375,
+   "y": 343.21875,
+   "w": 560,
+   "h": 37.296875,
+   "text": "Installing applications",
+   "tag": "DETAILS"
+  },
+  {
+   "x": 845.984375,
+   "y": 343.21875,
+   "w": 580,
+   "h": 37.296875,
+   "text": "Installing applications",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 350.21875,
+   "w": 460.1875,
+   "h": 23.1875,
+   "text": "Installing applications",
+   "tag": "SPAN"
+  },
+  {
+   "x": 855.984375,
+   "y": 384.515625,
+   "w": 560,
+   "h": 37.296875,
+   "text": "Adding community packages",
+   "tag": "DETAILS"
+  },
+  {
+   "x": 845.984375,
+   "y": 384.515625,
+   "w": 580,
+   "h": 37.296875,
+   "text": "Adding community packages",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 391.515625,
+   "w": 460.1875,
+   "h": 23.1875,
+   "text": "Adding community packages",
+   "tag": "SPAN"
+  },
+  {
+   "x": 845.984375,
+   "y": 425.8125,
+   "w": 580,
+   "h": 37.1875,
+   "text": "Applying the look",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 432.8125,
+   "w": 541.609375,
+   "h": 23.1875,
+   "text": "Applying the look",
+   "tag": "SPAN"
+  },
+  {
+   "x": 845.984375,
+   "y": 467,
+   "w": 580,
+   "h": 37.1875,
+   "text": "Applying settings",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 474,
+   "w": 541.609375,
+   "h": 23.1875,
+   "text": "Applying settings",
+   "tag": "SPAN"
+  },
+  {
+   "x": 845.984375,
+   "y": 508.1875,
+   "w": 580,
+   "h": 37.296875,
+   "text": "Preparing the live system and installer",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 515.1875,
+   "w": 460.1875,
+   "h": 23.1875,
+   "text": "Preparing the live system and installer",
+   "tag": "SPAN"
+  },
+  {
+   "x": 855.984375,
+   "y": 549.484375,
+   "w": 560,
+   "h": 37.1875,
+   "text": "Compressing the system",
+   "tag": "DETAILS"
+  },
+  {
+   "x": 845.984375,
+   "y": 549.484375,
+   "w": 580,
+   "h": 37.1875,
+   "text": "Compressing the system",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 556.484375,
+   "w": 541.609375,
+   "h": 23.1875,
+   "text": "Compressing the system",
+   "tag": "SPAN"
+  },
+  {
+   "x": 845.984375,
+   "y": 590.671875,
+   "w": 580,
+   "h": 37.1875,
+   "text": "Adding the boot menu",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 597.671875,
+   "w": 541.609375,
+   "h": 23.1875,
+   "text": "Adding the boot menu",
+   "tag": "SPAN"
+  },
+  {
+   "x": 855.984375,
+   "y": 631.859375,
+   "w": 560,
+   "h": 37.1875,
+   "text": "Writing the ISO image",
+   "tag": "DETAILS"
+  },
+  {
+   "x": 845.984375,
+   "y": 631.859375,
+   "w": 580,
+   "h": 37.1875,
+   "text": "Writing the ISO image",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 638.859375,
+   "w": 541.609375,
+   "h": 23.1875,
+   "text": "Writing the ISO image",
+   "tag": "SPAN"
+  },
+  {
+   "x": 855.984375,
+   "y": 673.046875,
+   "w": 560,
+   "h": 37.1875,
+   "text": "Checking the image",
+   "tag": "DETAILS"
+  },
+  {
+   "x": 845.984375,
+   "y": 673.046875,
+   "w": 580,
+   "h": 37.1875,
+   "text": "Checking the image",
+   "tag": "SUMMARY"
+  },
+  {
+   "x": 874.375,
+   "y": 680.046875,
+   "w": 541.609375,
+   "h": 23.1875,
+   "text": "Checking the image",
+   "tag": "SPAN"
+  }
+ ]
+}

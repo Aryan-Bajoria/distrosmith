@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Distrosmith</title>
+<style>
+  :root { --bg: #0a1113; --ink: #eef4f3; --muted: #8fa3a5; --accent: #5cc2b4; --coral: #e88b73; --line: #22343a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: 'Inter', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+  .layer { position: absolute; inset: 0; }
+  .display { font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 600; letter-spacing: -0.035em; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0.02em 0.14em; margin: -0.08em -0.02em -0.14em; }
+  .w > span { display: inline-block; will-change: transform; }
+  .accent { color: var(--accent); }
+
+  #grid { background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.4px); background-size: 44px 44px; }
+  #vignette { background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.5) 100%); pointer-events: none; }
+  #grain { opacity: .075; pointer-events: none; }
+  #fade { background: #000; opacity: 0; }
+
+  /* intro */
+  #intro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #introA { font-size: 92px; line-height: 1.08; }
+  #introB { font-size: 92px; line-height: 1.08; color: var(--muted); }
+  #introC { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 190px; letter-spacing: -0.05em; }
+  #introC .w { margin-right: .22em; }
+  #underline { position: absolute; left: 0; bottom: .04em; height: .07em; width: 100%; background: var(--coral); border-radius: 99px; transform-origin: left center; }
+
+  /* logo lockup */
+  #lockup { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 44px; transform-origin: 0 0; white-space: nowrap; }
+  #mark { width: 190px; height: 190px; position: relative; }
+  #mark svg { position: absolute; inset: 0; overflow: visible; }
+  #wordmark { font-size: 150px; letter-spacing: -0.045em; line-height: 1; }
+  #tagline { position: absolute; left: 0; right: 0; top: 660px; text-align: center; font-size: 40px; color: var(--muted); letter-spacing: -0.01em; }
+
+  /* window */
+  #scene3d { perspective: 2600px; perspective-origin: 62% 50%; }
+  #win { position: absolute; left: 0; top: 0; width: 1440px; height: 936px; border-radius: 14px; overflow: hidden; background: #10191c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.09), 0 60px 140px rgba(0,0,0,.65), 0 18px 40px rgba(0,0,0,.45); will-change: transform; }
+  #chrome { height: 36px; background: #0c1416; border-bottom: 1px solid #1c2a2e; display: flex; align-items: center; justify-content: center; position: relative; font-size: 13px; color: #7f9395; font-weight: 500; }
+  #chrome i { position: absolute; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: #2a3b40; }
+  #view { position: relative; width: 1440px; height: 900px; overflow: hidden; }
+  #view img { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; display: none; }
+  #cursor { position: absolute; left: 0; top: 0; width: 30px; height: 30px; transform-origin: 3px 3px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)); }
+  .ripple { position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
+  #issueGlow { position: absolute; border-radius: 10px; box-shadow: 0 0 0 2px rgba(232,115,108,.9), 0 0 44px rgba(232,115,108,.5); opacity: 0; }
+  .stageRow { position: absolute; border-radius: 8px; background: rgba(92,194,180,.13); opacity: 0; }
+  .stageDot { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #10191c; }
+  .stageDot svg { position: absolute; inset: 0; }
+  #scrim { background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 31.5%, rgba(10,17,19,.7) 34%, rgba(10,17,19,0) 38%); }
+
+  /* caption */
+  #caption { position: absolute; left: 112px; top: 0; width: 560px; height: 1080px; }
+  .cap { position: absolute; left: 0; top: 330px; width: 560px; }
+  .cap .num { font-size: 21px; color: var(--accent); letter-spacing: .08em; display: flex; align-items: center; gap: 16px; margin-bottom: 30px; }
+  .cap .num i { display: block; height: 2px; width: 56px; background: var(--accent); transform-origin: left center; }
+  .cap h2 { font-size: 92px; line-height: .98; }
+  .cap p { margin-top: 34px; font-size: 27px; line-height: 1.42; color: var(--muted); max-width: 480px; letter-spacing: -0.005em; }
+  #steps { position: absolute; left: 112px; top: 968px; display: flex; gap: 10px; align-items: center; }
+  #steps i { display: block; width: 46px; height: 4px; border-radius: 4px; background: #24363b; overflow: hidden; position: relative; }
+  #steps i b { position: absolute; inset: 0; background: var(--accent); transform-origin: left center; transform: scaleX(0); }
+  #bug { position: absolute; left: 112px; top: 76px; display: flex; align-items: center; gap: 13px; font-size: 25px; letter-spacing: -0.02em; opacity: 0; }
+  #bug img { width: 34px; height: 34px; }
+
+  /* build hud */
+  #hud { position: absolute; left: 112px; top: 700px; display: flex; align-items: center; gap: 28px; opacity: 0; }
+  #ring { width: 132px; height: 132px; position: relative; }
+  #ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  #pct { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+  #hudText { font-size: 19px; color: var(--muted); line-height: 1.5; max-width: 360px; }
+  #hudText b { display: block; color: var(--ink); font-weight: 500; font-size: 21px; }
+
+  /* carousel */
+  #cards { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 50% 55%; }
+  .card { position: absolute; left: 960px; top: 590px; width: 1060px; height: 665px; margin: -332px 0 0 -530px; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 50px 120px rgba(0,0,0,.6); background: #10191c; }
+  .card img { width: 100%; height: 100%; display: block; }
+  #carTitle { position: absolute; left: 0; right: 0; top: 78px; text-align: center; font-size: 76px; }
+  #carLabels { position: absolute; left: 0; right: 0; top: 962px; display: flex; justify-content: center; gap: 14px; }
+  #carLabels span { font-size: 19px; letter-spacing: .1em; padding: 11px 20px; border-radius: 99px; border: 1px solid #263a40; color: var(--muted); }
+
+  /* wall */
+  #wall { perspective: 2400px; overflow: hidden; }
+  #wallPlane { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; }
+  .row { position: absolute; left: 0; top: 0; display: flex; gap: 34px; will-change: transform; }
+  .shot { width: 720px; height: 450px; border-radius: 16px; overflow: hidden; position: relative; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 30px 70px rgba(0,0,0,.55); }
+  .shot img { width: 100%; height: 100%; display: block; }
+  .shot span { position: absolute; left: 16px; bottom: 16px; font-size: 17px; padding: 8px 14px; border-radius: 99px; background: rgba(8,14,16,.82); border: 1px solid rgba(255,255,255,.14); letter-spacing: .02em; }
+  .shot span b { color: var(--accent); font-weight: 500; }
+  #wallDim { background: radial-gradient(ellipse at center, rgba(8,13,15,.84) 0%, rgba(8,13,15,.62) 38%, rgba(8,13,15,.3) 100%); }
+  #wallText { display: flex; align-items: center; justify-content: center; text-align: center; }
+  #wallText div { position: absolute; font-size: 150px; letter-spacing: -0.05em; line-height: 1; }
+  #wallB { font-size: 120px !important; line-height: 1.04 !important; }
+
+  /* end */
+  #end { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #endLock { display: flex; align-items: center; gap: 40px; }
+  #endLock img { width: 170px; height: 170px; }
+  #endLock div { font-size: 150px; letter-spacing: -0.045em; line-height: 1; }
+  #endTag { margin-top: 52px; font-size: 50px; letter-spacing: -0.02em; }
+  #endRow { margin-top: 64px; display: flex; gap: 18px; }
+  #endRow span { font-size: 21px; letter-spacing: .08em; padding: 13px 24px; border-radius: 99px; border: 1px solid #2a4046; color: #b7c7c8; }
+  #endRow span b { color: var(--accent); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg" class="layer"></div>
+  <div id="grid" class="layer"></div>
+
+  <div id="intro" class="layer">
+    <div id="introA" class="display"></div>
+    <div id="introB" class="display"></div>
+    <div id="introC" class="display"><span id="introCInner" style="position:relative"></span></div>
+  </div>
+
+  <div id="wall" class="layer"><div id="wallPlane"></div></div>
+  <div id="wallDim" class="layer"></div>
+  <div id="wallText" class="layer display"><div id="wallA"></div><div id="wallB"></div></div>
+
+  <div id="carousel" class="layer">
+    <div id="carTitle" class="display"></div>
+    <div id="cards"></div>
+    <div id="carLabels" class="mono"></div>
+  </div>
+
+  <div id="scene3d" class="layer">
+    <div id="win">
+      <div id="chrome"><i style="left:14px"></i><i style="left:34px"></i><i style="left:54px"></i>Distrosmith</div>
+      <div id="view">
+        <div id="overlays" class="layer"></div>
+        <svg id="cursor" viewBox="0 0 30 30"><path d="M3 2 L3 23 L8.6 18.2 L12.4 27 L16.2 25.3 L12.5 16.8 L20 16.6 Z" fill="#fff" stroke="#0b1214" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <div id="scrim" class="layer"></div>
+
+  <div id="caption"></div>
+  <div id="hud">
+    <div id="ring">
+      <svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="58" fill="none" stroke="#22343a" stroke-width="7"/><circle id="ringArc" cx="66" cy="66" r="58" fill="none" stroke="#5cc2b4" stroke-width="7" stroke-linecap="round" stroke-dasharray="364.42" stroke-dashoffset="364.42"/></svg>
+      <div id="pct" class="display">0%</div>
+    </div>
+    <div id="hudText" class="mono"><b id="hudStage"></b><span id="hudSub"></span></div>
+  </div>
+  <div id="steps"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div id="bug" class="display"><img src="shots/icon.svg" alt="">Distrosmith</div>
+
+  <div id="logo" class="layer">
+    <div id="lockup">
+      <div id="mark"><svg viewBox="0 0 512 512">
+        <rect id="markBox" x="24" y="24" width="464" height="464" rx="108" fill="#0f6b57"/>
+        <path id="markRing" d="M256 104a152 152 0 1 0 152 152H308a52 52 0 1 1-52-52z" fill="#f3f4f2"/>
+        <path id="markChip" d="M284 76a152 152 0 0 1 152 152H336a52 52 0 0 0-52-52z" fill="#e88b73"/>
+      </svg></div>
+      <div id="wordmark" class="display"></div>
+    </div>
+    <div id="tagline">Forge your own Linux.</div>
+  </div>
+
+  <div id="end" class="layer">
+    <div id="endLock"><img src="shots/icon.svg" alt=""><div class="display" id="endWord"></div></div>
+    <div id="endTag" class="display"></div>
+    <div id="endRow" class="mono"><span><b>6</b> BASES</span><span><b>13</b> DESKTOPS</span><span>ISO · LIVE SESSION · INSTALLER</span><span>MUTABLE OR READ-ONLY</span></div>
+  </div>
+
+  <canvas id="grain" class="layer" width="1920" height="1080"></canvas>
+  <div id="vignette" class="layer"></div>
+  <div id="fade" class="layer"></div>
+</div>
+<script src="data.js"></script>
+<script src="video.js"></script>
+</body>
+</html>
