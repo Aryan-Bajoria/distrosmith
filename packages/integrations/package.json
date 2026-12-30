@@ -1,0 +1,10 @@
+{
+  "name": "@distrosmith/integrations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "undici": "^7.30.5"
+  }
+}
