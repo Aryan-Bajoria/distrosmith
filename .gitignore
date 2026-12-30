@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+*.iso
+.cache/
+.vitest/
+packages/*/src/shell.generated.ts

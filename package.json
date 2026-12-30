@@ -1,0 +1,65 @@
+{
+  "name": "distrosmith",
+  "version": "0.1.0",
+  "description": "Design and build your own Linux distribution",
+  "author": "Aryan Bajoria",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "dist/desktop/main.mjs",
+  "bin": {
+    "distrosmith": "dist/distrosmith.mjs"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/bundle.mjs",
+    "start": "node dist/distrosmith.mjs serve",
+    "desktop": "npm run build && electron .",
+    "package": "npm run build && electron-builder --linux",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run format:check && npm run typecheck && npm test",
+    "verify-catalog": "tsx scripts/verify-catalog.ts",
+    "embed": "node scripts/embed.mjs",
+    "predev": "npm run -s embed",
+    "prebuild": "npm run -s embed",
+    "pretypecheck": "npm run -s embed",
+    "pretest": "npm run -s embed",
+    "format": "prettier --write \"packages/**/*.{ts,tsx,css}\" \"scripts/**/*.{mjs,ts}\"",
+    "format:check": "prettier --check \"packages/**/*.{ts,tsx,css}\" \"scripts/**/*.{mjs,ts}\""
+  },
+  "devDependencies": {
+    "@fontsource-variable/fira-code": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/noto-sans": "^6.0.0",
+    "@fontsource-variable/open-sans": "^6.0.0",
+    "@fontsource-variable/roboto": "^6.0.0",
+    "@fontsource/cantarell": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "hack-font": "^3.3.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "fflate": "^0.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.41.0"
+  }
+}
